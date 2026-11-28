@@ -6,3 +6,5 @@ precaution: the template hands every new element this table empty.
 
 | Symptom | Cause | Cure |
 |---|---|---|
+
+- **Restoring a spoil with `git checkout -- <file>` on an uncommitted change** (step 4, 2026-11-28): it restores the last commit, so the work under test is lost with the spoil. Spoil and restore with the reverse `sed`, or `git stash` the work first — never a backup outside this folder.

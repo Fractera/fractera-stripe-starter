@@ -58,9 +58,11 @@ const res = await fetch(`http://127.0.0.1:${stripePort}/api/stripe-checkout`, {
     description: 'One lesson',
     successUrl: 'https://shop.example.com/en/paid',
     cancelUrl: 'https://shop.example.com/en/cart',
+    consent: { text: 'Delivered at once; no refund unless the law requires it.' }, // optional: a required terms box with these words (≤1200)
+    expiresInMinutes: 30,            // optional: 30–1440, the payment page closes after it (status turns expired)
   }),
 })
-const { id, url } = await res.json()   // 200: send the buyer to url · 503 no_stripe_keys · 400 bad_… · 401 bad_key · 502 stripe_refused
+const { id, url, expiresAt } = await res.json()   // 200: send the buyer to url (expiresAt: Unix seconds) · 400 bad_consent / bad_expiry · 503 no_stripe_keys · 400 bad_… · 401 bad_key · 502 stripe_refused
 
 // On the success page: is it paid?
 const s = await (await fetch(`http://127.0.0.1:${stripePort}/api/stripe-status?id=${id}`, { headers: { 'X-Node-Key': process.env.SETTINGS_SECRET } })).json()
