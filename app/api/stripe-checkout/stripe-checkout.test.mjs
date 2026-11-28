@@ -5,6 +5,8 @@ let failures = 0
 const check = (label, ok, got) => { if (!ok) failures++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}${ok ? '' : `\n     got ${JSON.stringify(got)}`}`) }
 const good = { element: 'shop', reference: 'order-7', amount: 1500, currency: 'usd', description: 'One lesson', successUrl: 'https://shop.example/paid', cancelUrl: 'https://shop.example/cart' }
 
+// 869: keys are read live from ELEMENT_DIR/.env.local — point it at an empty folder, or a real key of this element would answer.
+process.env.ELEMENT_DIR = (await import('node:fs')).mkdtempSync((await import('node:path')).join((await import('node:os')).tmpdir(), 'no-env-'))
 delete process.env.STRIPE_SECRET_KEY
 let r = await handle(good)
 check('no keys → 503 no_stripe_keys', r.status === 503 && r.body.error === 'no_stripe_keys', r)

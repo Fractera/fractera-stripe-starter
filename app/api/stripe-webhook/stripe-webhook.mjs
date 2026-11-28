@@ -6,6 +6,7 @@
 // hours in a sandbox (same page, «automatic retries»), so a computer that was off catches up when it is on again within that time.
 import { recordEvent } from '../../../lib/stripe/journal.mjs'
 import { signatureStripe } from '../../../lib/stripe/stripe.mjs'
+import { liveEnv } from '../../../lib/live-env.mjs'
 
 const KINDS = new Set([
   'checkout.session.completed',
@@ -28,7 +29,7 @@ function rowOf(event) {
 }
 
 export async function receive(raw, signature, deps = {}) {
-  const secret = deps.secret ?? process.env.STRIPE_WEBHOOK_SECRET ?? ''
+  const secret = deps.secret ?? liveEnv('STRIPE_WEBHOOK_SECRET') ?? ''
   if (!secret) return { status: 503, body: { error: 'no_webhook_secret', reason: 'STRIPE_WEBHOOK_SECRET is not set: the person enters it on the node screen Settings → Payments → Web2' } }
   if (!signature) return { status: 400, body: { error: 'no_signature', reason: 'the Stripe-Signature header is missing' } }
   let event

@@ -4,6 +4,8 @@ import { handle } from './stripe-status.mjs'
 let failures = 0
 const check = (label, ok, got) => { if (!ok) failures++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${label}${ok ? '' : `\n     got ${JSON.stringify(got)}`}`) }
 
+// 869: keys are read live from ELEMENT_DIR/.env.local — point it at an empty folder, or a real key of this element would answer.
+process.env.ELEMENT_DIR = (await import('node:fs')).mkdtempSync((await import('node:path')).join((await import('node:os')).tmpdir(), 'no-env-'))
 delete process.env.STRIPE_SECRET_KEY
 let r = await handle({ id: 'order-7' })
 check('not a session id → 400', r.status === 400 && r.body.error === 'bad_id', r)
