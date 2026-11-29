@@ -7,6 +7,8 @@ import Stripe from 'stripe'
 
 const dir = mkdtempSync(join(tmpdir(), 'stripe-webhook-'))
 process.env.SERVICE_DATA_DIR = dir
+// 869: keys are read live from ELEMENT_DIR/.env.local — point it at the same empty folder, so nothing of the real element is read.
+process.env.ELEMENT_DIR = dir
 const { receive } = await import('./stripe-webhook.mjs')
 const { readJournal } = await import('../../../lib/stripe/journal.mjs')
 
