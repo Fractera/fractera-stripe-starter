@@ -21,6 +21,8 @@ A hint, not a law: models of late 2026 work worse under rigid step-by-step instr
    `{ error, reason }`. `caller` comes from the key (node step 818-7): `{ kind: "node" }` — the core or a native element;
    `{ kind: "element", id }` — a neighbour: answer it with its own data only, the id from `caller`, never from the input. A neighbour's
    code calls the door through `neighbourFetch("<your id>", "/api/<name>", …)` (`lib/neighbour.mjs`) — the core gives it the key.
+2a. A door that calls a paid provider (a search, a model, a mailer) or keeps a caller's history — skill `serve-callers` first: whose
+   key pays is declared in the card, never decided in the door.
 3. Real samples in `<name>.test.mjs` → `npm run test:<name>`.
 4. The card: a real input and output, the errors, `callers` (element ids); the passport `accepts`/`returns` (`passport-description`);
    then `npm run check:passport` — the core's guard of the card — prints no violation: a card the core rejects is not published, and
