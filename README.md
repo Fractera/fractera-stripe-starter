@@ -59,7 +59,7 @@ A teacher sells single lessons. The app asks for a link, the student pays on Str
 
 The day an app wants to sell, its agent will look for a place to put the key. The place is ready before that day. It is off until you need it, because an empty cash desk should be closed.
 
-## Claude Code lives inside: finish it for yourself
+## A Claude Code agent lives inside: finish it for yourself
 
 Enter the keys and it sells. Then make it yours: its Claude Code agent knows this code and Stripe, and can write subscriptions, receipts or an evening total.
 
