@@ -1,7 +1,7 @@
-# Stripe payments for AI apps: one service, your own account
+# Stripe starter for AI apps: your own account, one service, every app can sell
 
 <p align="center">
-  <a href="https://fractera.ai/en/ai-workspace-architect"><img src="public/images/readme/stripe-payments-for-ai-apps.jpg" alt="Fractera | Stripe payments for AI apps: one service, your own account" width="880"></a>
+  <a href="https://fractera.ai/en/starters/payments"><img src="public/images/readme/payments-starter.jpg" alt="Fractera | Stripe starter for AI apps: your own account, one service, every app can sell" width="880"></a>
 </p>
 
 **Any app of your node can sell, and none of them holds your Stripe keys.** This service of a [Fractera](https://github.com/Fractera/web4-node-starter-kit) node takes card payments through your own Stripe account.
@@ -37,24 +37,26 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it does](#what-the-stripe-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What it does
+## What the Stripe starter does
 
 - **Keys in one place.** You enter them once in the panel. They are checked with Stripe and never shown again.
 - **Payment links.** An app asks for a link and sends the buyer to Stripe. The card number never touches your node.
 - **Paid or not.** The app asks for the status, and a journal keeps payments and refunds without the buyer's name, e-mail or card.
 - **An agent that knows Stripe.** With a separate limited key it can set up products and prices in your account. Payouts and refunds wait for your approval in Stripe.
 
+For example: a teacher sells single lessons. The app asks for a link, the student pays on Stripe's page and comes back, and the lesson opens. The card number was never on the teacher's computer.
+
 ## How it works
 
 It is installed switched off. You enter the keys, switch it on, and an app needs one call to get a payment page. Stripe reports the result to this service, which checks the signature and writes it down. If your computer was off, Stripe tries again for up to three days.
 
-More about it: [Self-hosted AI agent architecture](https://fractera.ai/en/ai-workspace-architect).
+The same starter told at length, with a call you can copy: [Stripe starter](https://fractera.ai/en/starters/payments). The idea behind it: [Self-hosted AI agent architecture](https://fractera.ai/en/ai-workspace-architect).
 
 ## Where it ends
 
