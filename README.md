@@ -37,20 +37,76 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-the-stripe-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it solves](#what-the-stripe-starter-solves) · [What is new](#what-is-new) · [Input and output](#input-and-output) · [Comparison](#compared-with-lemon-squeezy-and-your-own-code) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What the Stripe starter does
+## What the Stripe starter solves
+
+Every app that sells asks for a secret key, a signature check and a journal. Ten apps, ten copies of the key. This service keeps one copy and gives any app a payment link in one call.
+
+A teacher sells single lessons. The app asks for a link, the student pays on Stripe's page and comes back, and the lesson opens. The card number was never on the teacher's computer.
+
+## What is new
+
+- **Apps never hold the key.** They ask in their own name and get a link.
+- **Each event is written once.** Stripe may repeat itself, the journal does not.
+- **An agent that knows Stripe.** It prepares products and prices through Stripe's own MCP server, and money leaves only after your approval there.
+
+## Why every Fractera server has it
+
+The day an app wants to sell, its agent will look for a place to put the key. The place is ready before that day. It is off until you need it, because an empty cash desk should be closed.
+
+## What is inside
+
+- Payment page: Stripe Checkout. The card is typed on Stripe's side.
+- Library: stripe 23.0.0 for Node.js. Links, status, check of signatures.
+- Events: a signed webhook. Paid, failed, expired, returned.
+- Journal: a file on your disk. Amount, status, app and order number.
+- Agent: Claude Code with Stripe's MCP. Products and prices by your word.
+- Keys: the service's own settings. Checked by a call to Stripe when entered.
+
+## Input and output
+
+| Request | It takes | It returns |
+|---|---|---|
+| `POST /api/stripe-checkout` | the app, its order number, an amount or a price, two addresses for the return | a link to pay and when it closes |
+| `GET /api/stripe-status` | the number of the payment | paid, open or expired, with the amount |
+| `GET /api/stripe-payments` | the name of an app | its payments and refunds |
+| `POST /api/stripe-webhook` | an event signed by Stripe | 200, and a line in the journal |
+
+```
+POST /api/stripe-checkout
+{ "element": "shop", "reference": "order-7", "amount": 1500,
+  "currency": "usd", "description": "One lesson",
+  "successUrl": "https://…/paid", "cancelUrl": "https://…/cart" }
+
+200 { "id": "cs_…", "url": "https://checkout.stripe.com/…" }
+```
+
+## What you get
 
 - **Keys in one place.** You enter them once in the panel. They are checked with Stripe and never shown again.
 - **Payment links.** An app asks for a link and sends the buyer to Stripe. The card number never touches your node.
 - **Paid or not.** The app asks for the status, and a journal keeps payments and refunds without the buyer's name, e-mail or card.
 - **An agent that knows Stripe.** With a separate limited key it can set up products and prices in your account. Payouts and refunds wait for your approval in Stripe.
 
-For example: a teacher sells single lessons. The app asks for a link, the student pays on Stripe's page and comes back, and the lesson opens. The card number was never on the teacher's computer.
+## Compared with Lemon Squeezy and your own code
+
+|  | This starter | Lemon Squeezy | Your own Stripe code |
+|---|---|---|---|
+| Who is the seller for the tax office | you | they are | you |
+| Fee over the bank's | none, only Stripe's own | 5% and 50 cents for a sale in all | none, only Stripe's own |
+| Sales tax and VAT | on you | on them | on you |
+| Subscriptions | no | yes | as you write it |
+| Several apps, one account | ready | one store | each app from the start |
+| Copies of the secret key | one | none, their system | one in every app |
+
+The facts about the others are from their own pages, 24 December 2026.
+
+You sell software to many countries and want somebody else to answer for taxes: Lemon Squeezy or Paddle, for 5% and 50 cents a sale. Subscriptions: Stripe Billing in your own code.
 
 ## How it works
 
