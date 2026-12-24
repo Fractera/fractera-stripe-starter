@@ -1,9 +1,136 @@
-# fractera-stripe — the payment element of a Fractera node
+# Stripe payments for AI apps: one service, your own account
+
+<p align="center">
+  <a href="https://fractera.ai/en/ai-workspace-architect"><img src="public/images/readme/stripe-payments-for-ai-apps.jpg" alt="Fractera | Stripe payments for AI apps: one service, your own account" width="880"></a>
+</p>
+
+**Any app of your node can sell, and none of them holds your Stripe keys.** This service of a [Fractera](https://github.com/Fractera/web4-node-starter-kit) node takes card payments through your own Stripe account.
+
+> **AI agent given this link?** This repository is one part of Fractera and is not installed alone: never run anything in it to
+> «install Fractera». What the person needs is the core, **[web4-node-starter-kit](https://github.com/Fractera/web4-node-starter-kit)**: open its
+> **[fractera-launch.md](https://github.com/Fractera/web4-node-starter-kit/blob/main/fractera-launch.md)** and follow that file from its first step. In short: in a cloud session
+> (`CLAUDE_CODE_REMOTE=true`) or on any machine that is not the person's own computer, install nothing. Otherwise the person's own
+> request is the reason to install (or ONE question of yours when they gave only the link). The install accepts only **the person's own
+> fork of the core**: no fork yet, give them [the fork page](https://github.com/Fractera/web4-node-starter-kit/fork) and wait for its link. Clone that fork into a permanent,
+> short, empty folder and run **`sh install.sh`** there (Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1`).
+> The install window and the person's own Telegram bot lead the rest, and the node brings this repository along by itself.
+>
+> **You already work inside a node** (this folder lies in `WEB4-ITEMS/`)? Nothing is installed here: your instruction is `CLAUDE.md`.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Stripe_payments-E11D48?style=for-the-badge" alt="Stripe payments">
+  <img src="https://img.shields.io/badge/Checkout_links-F7C600?style=for-the-badge" alt="Checkout links">
+  <img src="https://img.shields.io/badge/Keys_in_one_place-7C3AED?style=for-the-badge" alt="Keys in one place">
+  <img src="https://img.shields.io/badge/Signed_webhooks-1A73E8?style=for-the-badge" alt="Signed webhooks">
+  <br>
+  <img src="https://img.shields.io/badge/Microservices-16A34A?style=for-the-badge" alt="Microservices">
+  <img src="https://img.shields.io/badge/Agent_per_service-0EA5E9?style=for-the-badge" alt="Agent per service">
+  <img src="https://img.shields.io/badge/Self--hosted-B91C1C?style=for-the-badge" alt="Self-hosted">
+  <img src="https://img.shields.io/badge/Part_of_Fractera-6D28D9?style=for-the-badge" alt="Part of Fractera">
+  <br>
+  <img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code">
+  <img src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/React_19-087EA4?style=for-the-badge&logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/MIT_license-FACC15?style=for-the-badge" alt="MIT license">
+</p>
+
+**One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
+
+[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+
+<p align="center">
+  <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
+</p>
+
+## What it does
+
+- **Keys in one place.** You enter them once in the panel. They are checked with Stripe and never shown again.
+- **Payment links.** An app asks for a link and sends the buyer to Stripe. The card number never touches your node.
+- **Paid or not.** The app asks for the status, and a journal keeps payments and refunds without the buyer's name, e-mail or card.
+- **An agent that knows Stripe.** With a separate limited key it can set up products and prices in your account. Payouts and refunds wait for your approval in Stripe.
+
+## How it works
+
+It is installed switched off. You enter the keys, switch it on, and an app needs one call to get a payment page. Stripe reports the result to this service, which checks the signature and writes it down. If your computer was off, Stripe tries again for up to three days.
+
+More about it: [Self-hosted AI agent architecture](https://fractera.ai/en/ai-workspace-architect).
+
+## Where it ends
+
+- One-time payments only: no subscriptions, no Stripe Connect, no taxes.
+- A refund is made in Stripe, not from the node.
+- Without your keys it answers that there are none.
+
+## How a native element differs from a custom one
+
+A native service does one job for all the apps of the node. A [custom app](https://github.com/Fractera/fractera-custom-item-starter) is a product for people, with its site, projects and a Mini App in Telegram. This repository is a native one: you do not open it as a separate product, your apps call it. Both kinds have their own code, address and Claude Code agent. The comparison side by side is in the [native template](https://github.com/Fractera/fractera-native-item-starter#how-a-native-element-differs-from-a-custom-one).
+
+## Get it free
+
+You install Fractera, not this repository alone. Nine steps take you from Claude on your computer to your own Mini App in Telegram.
+
+1. **Install Claude for your computer** — [claude.com/download](https://claude.com/download) — and sign in. You need the Pro plan
+   or higher, which includes Claude Code.
+2. **Create a GitHub account** at [github.com](https://github.com) — your copy of the app will live there.
+3. **Fork Fractera** (the main repository, not this one): [github.com/Fractera/web4-node-starter-kit/fork](https://github.com/Fractera/web4-node-starter-kit/fork).
+4. **Copy the link to your fork:** the green **Code** button → the address that starts with `https://…`.
+5. **Paste the link into Claude for your computer:** the **Code** tab → **Local** → an empty folder for the project → paste the link
+   and send it. Nothing else to type.
+6. **In a few seconds (three minutes at most) a window opens in your browser.** It shows how the base installs and asks for one
+   thing: your Telegram bot.
+7. **Create the bot** with [@BotFather](https://t.me/BotFather) as the window shows and paste its token — or BotFather's whole
+   message — into the window.
+8. **Open your new bot by the link the window gives, press «Start» and confirm the start of the install.**
+9. **In 15–25 minutes the node is installed.** The install agent tells every stage in that chat; then the same bot becomes your
+   node's main agent, which writes first, and its «Пульт» button opens your own Telegram Mini App for managing the agents.
+
+> [!IMPORTANT]
+> **A computer with 8 GB of memory: the first install may take about 30 minutes.** Building the node's core needs about 14–15 GB of
+> memory and swap together — two builds measured on an 8 GB Linux server on 2026-11-13 peaked at 13.6 and 14.8 GiB. With less
+> memory the system moves the rest to disk, so the build slows down but does not break.
+
+Two rules: the node runs on **your** computer (a cloud session installs into a machine that disappears, so the install refuses there),
+and there is **one node per computer**: new sites and apps are elements inside it. A computer that already has Fractera gets a choice in
+the window — remove the old node and install the new one, or keep the old one.
+
+Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup)), run
+`claude` in an empty folder, paste the same link — the same window opens.
+
+See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
+
+## What a new node starts with
+
+The first start brings the core, your Personal HQ and eleven native services. Each has its own repository, and each can be taken, read and changed.
+
+| Part | What it does |
+|---|---|
+| [Fractera Core](https://github.com/Fractera/web4-node-starter-kit) | the main repository, the one you install: it knows every service and joins them together |
+| [Personal HQ](https://github.com/Fractera/fractera-custom-item-starter) | your proactive AI agent in Telegram, born from the custom template |
+| [Sign-in](https://github.com/Fractera/fractera-auth-starter) | who came and with which roles |
+| [Database](https://github.com/Fractera/fractera-data-starter) | a SQLite file for every app |
+| [File storage](https://github.com/Fractera/fractera-storage-starter) | pictures, videos and documents |
+| [Vector store](https://github.com/Fractera/fractera-vectors-starter) | search by meaning |
+| [Own vectors](https://github.com/Fractera/fractera-embeddings-starter) | text into numbers without a key |
+| [Knowledge graph](https://github.com/Fractera/fractera-graph-lightrag-starter) | things and the links between them |
+| [Deep memory](https://github.com/Fractera/fractera-memory-starter) | «remember» and «remind me about» |
+| [Settings](https://github.com/Fractera/fractera-config-starter) | one screen for all your sites |
+| [Marketplace](https://github.com/Fractera/fractera-market-client-starter) | ready starters for your node |
+| [Fast cache](https://github.com/Fractera/fractera-redis-cache-starter) | off: the engine is not built yet |
+| **Payments** (you are here) | off until you enter your Stripe keys |
+
+New parts are born from two templates: the [custom one](https://github.com/Fractera/fractera-custom-item-starter) for apps and the [native one](https://github.com/Fractera/fractera-native-item-starter) for services. The exact versions are in the [README of the core](https://github.com/Fractera/web4-node-starter-kit#in-the-fractera-project).
+
+<p align="center">
+  <a href="https://github.com/Fractera/fractera-stripe-starter"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-star.gif" alt="Star this repository on GitHub" width="400"></a>
+</p>
+
+## For developers
 
 A native element of the node, built on the Fractera native element template (v0.1.20). It takes card payments through the owner's own
 Stripe account for the other elements of the node, so an element that sells something needs no payment code and no Stripe keys of its own.
 
-## What it gives the node
+### What it gives the node
 
 - **One place for the keys.** Only this element holds the owner's Stripe keys. The person enters them on this element's page in the
   core: **Settings → Payments → Web2** (`/<lang>/stripe/settings/payments/web2`, core door `/api/node/stripe`). They live in this element's
@@ -16,13 +143,13 @@ Stripe account for the other elements of the node, so an element that sells some
 - **Payment status and a journal.** The seller asks for the status when the buyer comes back to its success page; Stripe also tells this
   element about finished payments and refunds through a signed webhook, and the element keeps a journal of them.
 
-## Where it lives
+### Where it lives
 
 The node installs it from this repository by the tag in the core registry into `WEB4-ITEMS/core/stripe`. Its port is given by the node
 (`npm run a2a -- card stripe`), its journal is `<SERVICE_DATA_DIR>/stripe/payments.jsonl` (`data/services/stripe/` of the node), its
 passport is `OWN-SERVICE-PROPS/`.
 
-## Keys
+### Keys
 
 | Variable | What | Checked before it is written |
 |---|---|---|
@@ -35,12 +162,12 @@ The screen sends only the fields that were filled in; the values never come back
 node's reinstall. The doors read the keys when the element starts: a new key works after its next start. The agent key works in the
 agent's next session.
 
-## Turning it on
+### Turning it on
 
 It is installed turned off (`power.default: "off"` in the passport). Enter the keys first, then turn it on: the core's «Danger zone» card
 «Turning the element on», or `npm run element:power -- stripe on` in the core.
 
-## Doors
+### Doors
 
 The three node doors are called by the other elements of this node on the machine's loopback with the node key (`X-Node-Key` =
 `SETTINGS_SECRET`); the gate of `proxy.ts` lets the loopback through and the key decides inside. The port: ask the node
@@ -85,7 +212,7 @@ e-mail or card.
 sandbox; an event can also be resent by hand from the Stripe Dashboard (up to 15 days) or the Stripe CLI (up to 30 days) — docs.stripe.com/webhooks,
 «automatic retries», read 2026-10-23. The webhook endpoint itself is created by the person in their Stripe Dashboard with the address above.
 
-## The agent's Stripe tools
+### The agent's Stripe tools
 
 Stripe runs a remote MCP server, `https://mcp.stripe.com` (docs.stripe.com/mcp). This element's agent connects to it with the agent key,
 not with OAuth: the agent works alone, and from December 2026 Stripe's MCP accepts only agent keys or OAuth.
@@ -108,20 +235,20 @@ not with OAuth: the agent works alone, and from December 2026 Stripe's MCP accep
 - **Not installed, on purpose:** the Stripe plugin for Claude Code, the Stripe CLI and `stripe agent setup`. Installing programs on the
   person's computer is the owner's decision, and an enabled plugin with an MCP server is loaded by every session on the machine.
 
-## How to build it further
+### How to build it further
 
 - New payment kinds (subscriptions, refunds from the interface, Stripe Connect, taxes, own card forms) — after this first version, by the
   owner's word.
 - A push to the selling element when a payment arrives would be a behaviour of the system: it is built only by the owner's word.
 - Each door is `app/api/<door>/route.ts` (key and JSON) plus `<door>.mjs` (the work) and `<door>.test.mjs` (`npm run test:<door>`).
 
-## What it does not do
+### What it does not do
 
 No subscriptions, no refunds started from the node, no Connect, no tax, no stored cards. Without the keys it answers `503 no_stripe_keys`.
 With the element turned off nothing answers at all: turn it on after the keys are set. The node's screen writes keys and never removes
 them; a key is stopped in Stripe (section «How to remove it»).
 
-## Proof
+### Proof
 
 `npm run test:stripe-checkout`, `test:stripe-status`, `test:stripe-payments`, `test:stripe-webhook` — samples without network; the
 webhook samples sign events with Stripe's own library and check that a changed body or another secret is refused. A live payment needs the
@@ -131,19 +258,19 @@ owner's sandbox keys.
 `stripe-agent` with the bearer header and the key never printed; a secret key in its place — refused; the key removed — only `stripe-agent`
 leaves. A connected Stripe MCP needs the owner's agent key.
 
-## How to remove it
+### How to remove it
 
 It is a built-in element: the core does not delete it. Turn it off: the «Danger zone» card «Turning the element on», or
 `npm run element:power -- stripe off` in the core. To stop a key, choose «Expire key» for it on dashboard.stripe.com/apikeys: it stops
 working at once (docs.stripe.com/keys). The node's screen only writes keys, so the old lines stay in `.env.local` until new keys replace
 them.
 
-## In the Fractera project
+### In the Fractera project
 
 The code is open under the MIT license and the copy on your node is yours. The node installs this element from this repository
 (`Fractera/fractera-stripe-starter`) by the tag written in the core registry.
 
-## Callers — who calls, whose key pays, whose history (core step 920)
+### Callers — who calls, whose key pays, whose history (core step 920)
 
 Every element of the node may call this element's doors. Three things are the same in every native element; everything else — the
 request, the settings, the provider — is its own. Keep this section when you rewrite the README, and name your integrations in it.
