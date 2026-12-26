@@ -43,9 +43,7 @@
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-<img align="left" width="150" height="164" src="public/images/readme/part.webp" alt="Fractera | What the Stripe starter solves">
-
-## What the Stripe starter solves
+## <img align="left" width="150" height="164" src="public/images/readme/part.webp" alt="Fractera | What the Stripe starter solves">What the Stripe starter solves
 
 Every app that sells asks for a secret key, a signature check and a journal. Ten apps, ten copies of the key. This service keeps one copy and gives any app a payment link in one call.
 
@@ -59,17 +57,13 @@ A teacher sells single lessons. The app asks for a link, the student pays on Str
 - **Each event is written once.** Stripe may repeat itself, the journal does not.
 - **An agent that knows Stripe.** It prepares products and prices through Stripe's own MCP server, and money leaves only after your approval there.
 
-<img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | Why every Fractera server has it">
-
-## Why every Fractera server has it
+## <img align="left" width="150" height="164" src="public/images/readme/ai-agent-orchestrator.webp" alt="Fractera | Why every Fractera server has it">Why every Fractera server has it
 
 The day an app wants to sell, its agent will look for a place to put the key. The place is ready before that day. It is off until you need it, because an empty cash desk should be closed.
 
 <br clear="left">
 
-<img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent lives inside: finish it for yourself">
-
-## A Claude Code agent lives inside: finish it for yourself
+## <img align="left" width="150" height="164" src="public/images/readme/claude-code-agents.webp" alt="Fractera | A Claude Code agent lives inside: finish it for yourself">A Claude Code agent lives inside: finish it for yourself
 
 Enter the keys and it sells. Then make it yours: its Claude Code agent knows this code and Stripe, and can write subscriptions, receipts or an evening total.
 
@@ -126,9 +120,7 @@ The facts about the others are from their own pages, 24 December 2026.
 
 You sell software to many countries and want somebody else to answer for taxes: Lemon Squeezy or Paddle, for 5% and 50 cents a sale. Subscriptions: Stripe Billing in your own code.
 
-<img align="left" width="150" height="164" src="public/images/readme/launch-name.webp" alt="Fractera | How it works">
-
-## How it works
+## <img align="left" width="150" height="164" src="public/images/readme/launch-name.webp" alt="Fractera | How it works">How it works
 
 It is installed switched off. You enter the keys, switch it on, and an app needs one call to get a payment page. Stripe reports the result to this service, which checks the signature and writes it down. If your computer was off, Stripe tries again for up to three days.
 
@@ -142,17 +134,13 @@ The same starter told at length, with a call you can copy: [Stripe starter](http
 - A refund is made in Stripe, not from the node.
 - Without your keys it answers that there are none.
 
-<img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | How a native element differs from a custom one">
-
-## How a native element differs from a custom one
+## <img align="left" width="150" height="164" src="public/images/readme/microservices-for-ai-agents.webp" alt="Fractera | How a native element differs from a custom one">How a native element differs from a custom one
 
 A native service does one job for all the apps of the node. A [custom app](https://github.com/Fractera/fractera-custom-item-starter) is a product for people, with its site, projects and a Mini App in Telegram. This repository is a native one: you do not open it as a separate product, your apps call it. Both kinds have their own code, address and Claude Code agent. The comparison side by side is in the [native template](https://github.com/Fractera/fractera-native-item-starter#how-a-native-element-differs-from-a-custom-one).
 
 <br clear="left">
 
-<img align="left" width="150" height="164" src="public/images/readme/launch-fork.webp" alt="Fractera | Get it free">
-
-## Get it free
+## <img align="left" width="150" height="164" src="public/images/readme/launch-fork.webp" alt="Fractera | Get it free">Get it free
 
 You install Fractera, not this repository alone. Nine steps take you from Claude on your computer to your own Mini App in Telegram.
 
@@ -187,9 +175,7 @@ Without Claude for the computer: install Claude Code CLI ([code.claude.com/docs/
 
 See a live node: **[fractera.ai](https://fractera.ai/en)**. The site itself runs on one.
 
-<img align="left" width="150" height="164" src="public/images/readme/launch-hero.webp" alt="Fractera | What a new node starts with">
-
-## What a new node starts with
+## <img align="left" width="150" height="164" src="public/images/readme/launch-hero.webp" alt="Fractera | What a new node starts with">What a new node starts with
 
 The first start brings the core, your Personal HQ and eleven native services. Each has its own repository, and each can be taken, read and changed.
 
